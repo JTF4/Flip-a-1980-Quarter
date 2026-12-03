@@ -19,7 +19,7 @@ python3 -m http.server 8000
 
 ## Deploy
 
-Pushing to `main` deploys to GitHub Pages through `.github/workflows/pages.yml`.
+Pushing to `master` deploys to GitHub Pages through `.github/workflows/pages.yml`.
 Under **Settings → Pages**, set the source to **GitHub Actions** (one time).
 
 ## Files
