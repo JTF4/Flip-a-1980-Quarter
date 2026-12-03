@@ -1,0 +1,48 @@
+/* VOICE: crisp, tactile, a little playful
+   IDEA: one coin, one button; the download is there when you want it
+   PICTURE: the quarter itself, large, floating on the page
+   COLOUR and TYPE: graphite, silver, copper core accent; Cinzel like coin lettering, Inter for controls
+   LAYOUT: a single centered column: title, coin, result, Flip, then a quiet download section */
+:root{color-scheme:light dark;--bg:light-dark(#e8e9ea,#131416);--panel:light-dark(#ffffff,#1d1f22);--ink:light-dark(#141518,#ececec);--mute:light-dark(#5b6066,#9aa0a6);--line:light-dark(#d2d4d7,#2e3135);--cu:#b4643a;--cu2:light-dark(#8f4b27,#d98a5e)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+button,select,input{font:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.wrap{width:min(100%,560px);margin:0 auto;padding:clamp(20px,4vw,44px) 16px 48px;display:grid;justify-items:center;text-align:center}
+h1{font:700 clamp(26px,5vw,40px)/1.1 Cinzel,Georgia,serif;margin:0;text-wrap:balance}
+.lede{margin:4px 0 0;color:var(--mute)}
+
+/* The canvas leaves room below the coin for its shadow; pull the result up into that space. */
+.stage{--w:min(100%,58vh,520px);width:var(--w);aspect-ratio:1;position:relative;cursor:pointer;margin-bottom:calc(var(--w) * -.13);-webkit-tap-highlight-color:transparent}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%}
+.stage.busy{cursor:default}
+
+.result{position:relative;margin-bottom:18px}
+#res{margin:0;font:700 clamp(38px,8vw,56px)/1.1 Cinzel,Georgia,serif;min-height:1.1em}
+#tally{margin:2px 0 0;color:var(--mute);font-size:15px}
+
+button{min-height:48px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-weight:600;cursor:pointer;padding:0 18px}
+button.primary{width:min(100%,300px);min-height:58px;font-size:19px;letter-spacing:.02em;background:var(--cu);border-color:var(--cu);color:#fff;box-shadow:0 2px 0 var(--cu2)}
+button.primary:active:not(:disabled){transform:translateY(1px);box-shadow:none}
+button:disabled{opacity:.5;cursor:default}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--cu2);outline-offset:2px}
+
+.save{width:100%;margin-top:32px;padding-top:24px;border-top:1px solid var(--line);display:grid;justify-items:center;gap:6px}
+button.secondary{position:relative;overflow:hidden}
+#prog{position:absolute;left:0;bottom:0;height:3px;width:0;background:var(--cu)}
+#status{margin:0;min-height:1.55em;color:var(--mute);font-size:14px;text-wrap:balance}
+#status a{color:var(--cu2)}
+
+details{width:100%;margin-top:6px}
+summary{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:10px;color:var(--mute);font-size:15px;cursor:pointer}
+summary:hover{color:var(--ink)}
+.opts{display:grid;gap:12px;margin-top:8px;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--panel);text-align:left}
+.row{display:grid;grid-template-columns:9em minmax(0,1fr);align-items:center;gap:10px}
+.row label{color:var(--mute);font-size:15px}
+select{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 10px;width:100%;font-size:16px}
+.inline{display:flex;gap:8px;align-items:center}
+input[type=color]{width:48px;height:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:3px;flex:none}
+.check{display:flex;gap:10px;align-items:center;min-height:44px}
+.check input{width:20px;height:20px;accent-color:var(--cu);flex:none}
+@media (max-width:420px){.row{grid-template-columns:minmax(0,1fr);gap:4px}}

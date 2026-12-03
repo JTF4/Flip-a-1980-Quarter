@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flip a 1980 Quarter</title>
+<meta name="description" content="Flip a 1980 Washington quarter. Heads or tails, picked at random, with an option to download the flip as a looping GIF.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main class="wrap">
+  <h1>Flip a 1980 Quarter</h1>
+  <p class="lede">Tap the coin or press Flip.</p>
+
+  <div class="stage" id="stage"><canvas id="cv" width="640" height="640" aria-hidden="true"></canvas></div>
+
+  <div class="result">
+    <p id="res" aria-live="polite">Ready</p>
+    <p id="tally">0 heads, 0 tails</p>
+  </div>
+
+  <button class="primary" id="flip">Flip</button>
+
+  <section class="save" aria-label="Download">
+    <button class="secondary" id="gif" disabled><span id="giftext">Download this flip as a GIF</span><i id="prog" aria-hidden="true"></i></button>
+    <p id="status">Flip first, then download that exact flip as a looping GIF.</p>
+    <details>
+      <summary>Options</summary>
+      <div class="opts">
+        <div class="row"><label for="mint">Mint mark</label>
+          <select id="mint"><option value="P">P, Philadelphia</option><option value="D">D, Denver</option></select></div>
+        <div class="row"><label for="bg">GIF background</label>
+          <div class="inline"><select id="bg">
+            <option value="#1c1d20">Graphite</option>
+            <option value="#ffffff">White</option>
+            <option value="#00b140">Chroma green</option>
+            <option value="transparent">Transparent</option>
+            <option value="custom">Custom</option>
+          </select><input type="color" id="bgc" value="#24324a" aria-label="Custom background color" disabled></div></div>
+        <div class="row"><label for="size">GIF size</label>
+          <select id="size"><option value="320">320 × 320</option><option value="480" selected>480 × 480</option><option value="640">640 × 640</option></select></div>
+        <label class="check"><input type="checkbox" id="label" checked> Show HEADS or TAILS on the last GIF frame</label>
+      </div>
+    </details>
+  </section>
+</main>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
